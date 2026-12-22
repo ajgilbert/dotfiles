@@ -21,6 +21,7 @@ else
   _host=$(hostname -s)
 fi
 export SHORT_HOSTNAME=$(echo "$_host" | sed -e 's|^llr22021.*|mac|' \
+                                            -e 's|^andrew-macbook-pro$|mbp|' \
                                             -e 's|agilbert-vm-cc7|avm7|' \
                                             -e 's|agilbert-vm-el9|avm9|' \
                                             -e 's|lxplus9.*|lxp9|' \

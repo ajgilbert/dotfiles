@@ -1,5 +1,7 @@
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
+export BASH_SILENCE_DEPRECATION_WARNING=1
+
 if type brew &>/dev/null
 then
   HOMEBREW_PREFIX="$(brew --prefix)"
@@ -23,7 +25,6 @@ lsdbyfile() {
   done
 }
 
-source /Users/Andrew/.docker/init-bash.sh || true # Added by Docker Desktop
 export PATH="/opt/homebrew/opt/node@22/bin:$HOME/.npm-packages/bin:$PATH"
 export NPM_CONFIG_PREFIX=$HOME/.npm-packages
 
@@ -34,3 +35,6 @@ alias lxp9-cm-exit='ssh -O exit lxplus.cern.ch'
 # Added by LM Studio CLI (lms)
 export PATH="$PATH:/Users/Andrew/.lmstudio/bin"
 # End of LM Studio CLI section
+
+# Added by git-ai installer on Tue Dec 22 10:29:17 2026
+export PATH="/Users/Andrew/.git-ai/bin:$PATH"
