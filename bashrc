@@ -43,3 +43,9 @@ fi
 if command -v starship >/dev/null 2>&1; then
   eval "$(starship init bash)"
 fi
+
+# Added by git-ai installer on Thu Dec 17 15:18:38 2026
+export PATH="/Users/Andrew/.git-ai/bin:$PATH"
+
+# Added by Unsloth installer
+export PATH="$HOME/.local/bin:$PATH"

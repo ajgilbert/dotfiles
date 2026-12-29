@@ -27,5 +27,14 @@
 
 [include]
     path = .local.gitconfig
+[trace2]
+	eventNesting = 0
+	eventTarget = af_unix:stream:/Users/Andrew/.git-ai/internal/daemon/trace2.sock
 [init]
 	defaultBranch = main
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
