@@ -1,0 +1,14 @@
+ssh/mac.home.local.config
+  h_3befa2b56989ad 16-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4aeeb6d226d08d4d6df73c66a7f951bceafd5dfb",
+  "prompts": {},
+  "humans": {
+    "h_3befa2b56989ad": {
+      "author": "Andrew Gilbert <andrew.gilbert@cern.ch>"
+    }
+  }
+}
