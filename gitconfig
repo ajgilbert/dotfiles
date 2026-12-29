@@ -5,7 +5,7 @@
 [push]
 	default = simple
 [core]
-	excludesfile = /Users/Andrew/.gitignore_global
+	excludesfile = ~/.gitignore_global
   pager = delta --max-line-length 0
 [http]
   emptyAuth = true
@@ -29,14 +29,5 @@
     path = .local.gitconfig
 [init]
 	defaultBranch = main
-[credential "https://github.com"]
-	helper = 
-	helper = !/opt/homebrew/bin/gh auth git-credential
-[credential "https://gist.github.com"]
-	helper = 
-	helper = !/opt/homebrew/bin/gh auth git-credential
-[trace2]
-	eventTarget = af_unix:stream:/Users/Andrew/.git-ai/internal/daemon/trace2.sock
-	eventNesting = 0
 [fetch]
 	prune = true

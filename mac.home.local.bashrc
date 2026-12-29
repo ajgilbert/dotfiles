@@ -2,19 +2,17 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 
 export BASH_SILENCE_DEPRECATION_WARNING=1
 
-if type brew &>/dev/null
-then
-  HOMEBREW_PREFIX="$(brew --prefix)"
-  if [[ -r "${HOMEBREW_PREFIX}/etc/profile.d/bash_completion.sh" ]]
-  then
-    source "${HOMEBREW_PREFIX}/etc/profile.d/bash_completion.sh"
-  else
-    for COMPLETION in "${HOMEBREW_PREFIX}/etc/bash_completion.d/"*
-    do
-      [[ -r "${COMPLETION}" ]] && source "${COMPLETION}"
-    done
-  fi
-fi
+[[ -r "/opt/homebrew/etc/profile.d/bash_completion.sh" ]] && . "/opt/homebrew/etc/profile.d/bash_completion.sh"
+
+alias lxp9-cm='ssh -fNM lxp9'
+alias lxp9-cm-check='ssh -O check lxplus.cern.ch'
+alias lxp9-cm-exit='ssh -O exit lxplus.cern.ch'
+
+# bash-completion's handlers for these don't expand globs, so `rm *.root<TAB>`
+# stops listing matches. Replace them with plain readline completion (bashdefault
+# does the glob expansion). `complete -r` isn't enough: bash-completion's default
+# loader (complete -D) just re-registers a handler on first TAB.
+complete -o bashdefault -o default rm mv cp ls cat
 
 lsdbyfile() {
   for d in */; do
@@ -24,17 +22,6 @@ lsdbyfile() {
     echo "$(date -r "$ts" "+%Y-%m-%d %H:%M:%S")  $d"
   done
 }
-
-export PATH="/opt/homebrew/opt/node@22/bin:$HOME/.npm-packages/bin:$PATH"
-export NPM_CONFIG_PREFIX=$HOME/.npm-packages
-
-alias lxp9-cm='ssh -fNM lxp9'
-alias lxp9-cm-check='ssh -O check lxplus.cern.ch'
-alias lxp9-cm-exit='ssh -O exit lxplus.cern.ch'
-
-# Added by LM Studio CLI (lms)
-export PATH="$PATH:/Users/Andrew/.lmstudio/bin"
-# End of LM Studio CLI section
 
 # Added by git-ai installer on Tue Dec 22 10:29:17 2026
 export PATH="/Users/Andrew/.git-ai/bin:$PATH"

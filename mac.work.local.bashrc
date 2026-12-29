@@ -1,14 +1,18 @@
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
+export BASH_SILENCE_DEPRECATION_WARNING=1
+
 [[ -r "/opt/homebrew/etc/profile.d/bash_completion.sh" ]] && . "/opt/homebrew/etc/profile.d/bash_completion.sh"
 
 alias lxp9-cm='ssh -fNM lxp9'
 alias lxp9-cm-check='ssh -O check lxplus.cern.ch'
 alias lxp9-cm-exit='ssh -O exit lxplus.cern.ch'
-#eval "$(gh copilot alias -- bash)"
 
-# Added by LM Studio CLI (lms)
-export PATH="$PATH:/Users/Andrew/.lmstudio/bin"
+# bash-completion's handlers for these don't expand globs, so `rm *.root<TAB>`
+# stops listing matches. Replace them with plain readline completion (bashdefault
+# does the glob expansion). `complete -r` isn't enough: bash-completion's default
+# loader (complete -D) just re-registers a handler on first TAB.
+complete -o bashdefault -o default rm mv cp ls cat
 
 # List subdirectories of current dir, ordered by
 # when a file inside was last modified
@@ -20,3 +24,6 @@ lsdbyfile() {
     echo "$(date -r "$ts" "+%Y-%m-%d %H:%M:%S")  $d"
   done
 }
+
+# Added by git-ai installer on Thu Dec 17 15:18:38 2026
+export PATH="/Users/Andrew/.git-ai/bin:$PATH"
