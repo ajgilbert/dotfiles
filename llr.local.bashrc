@@ -27,6 +27,12 @@ if [ -z "$BASH_COMPLETION_VERSINFO" ] && [ -f /usr/share/bash-completion/bash_co
   . /usr/share/bash-completion/bash_completion
 fi
 
+# bash-completion's handlers for these don't expand globs, so `rm *.root<TAB>`
+# stops listing matches. Replace them with plain readline completion (bashdefault
+# does the glob expansion). `complete -r` isn't enough: bash-completion's default
+# loader (complete -D) just re-registers a handler on first TAB.
+complete -o bashdefault -o default rm mv cp ls cat
+
 # Set up the Acorn analysis environment.
 # Usage: _acorn_env <output-dir> <output-prefix> <jobs>
 _acorn_env() {
@@ -41,7 +47,7 @@ _acorn_env() {
   export ACORN_OUTPUT_SAMPLES="${ACORN_OUTPUT_PREFIX}${ACORN_OUTPUT_EOS}"
   export ACORN_MANIFEST=root://eos.grif.fr//eos/grif/cms/llr/store/user/agilbert
   export ACORN_JOBS="$3"
-  export ACORN_PREFER_SITES="T2_FR_GRIF,T2_CH_CERN,T2_DE_DESY,T2_FR_IPHC,T2_BE_IIHE,T2_UK_London_IC"
+  export ACORN_PREFER_SITES="T2_FR_GRIF,T2_CH_CERN,T2_DE_DESY,T2_FR_IPHC,T2_BE_IIHE,T2_UK_London_IC,T2_BE_UCL,T2_DE_RWTH,T2_ES_CIEMAT,T2_IT_Pisa,T2_IT_Bari"
 }
 
 _EOS_STORE=/eos/grif/cms/llr/store/user/agilbert
